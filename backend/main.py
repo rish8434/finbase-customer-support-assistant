@@ -14,7 +14,7 @@ collection = chromadb.PersistentClient(path="vector_store").get_collection("finb
 history = {}  # conversation_id -> pichle sawaal-jawab
 
 app = FastAPI(title="FinBase Customer Support Assistant")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", os.getenv("FRONTEND_URL", "")],
                    allow_methods=["*"], allow_headers=["*"])
 
 class ChatRequest(BaseModel):

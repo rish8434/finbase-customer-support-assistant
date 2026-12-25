@@ -23,8 +23,3 @@ for pdf in sorted(Path("data").glob("*.pdf")):
 
 print("Saved chunks:", collection.count())
 
-question = input("Sawaal likho: ")
-result = collection.query(query_texts=[question], n_results=4)
-for text, meta, distance in zip(result["documents"][0], result["metadatas"][0], result["distances"][0]):
-    print(meta["source"], "page", meta["page"], "distance", round(distance, 2))
-    print(text[:200], "\n")
